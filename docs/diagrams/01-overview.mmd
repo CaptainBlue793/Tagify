@@ -1,0 +1,18 @@
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 40, "padding": 10}}}%%
+flowchart LR
+    SRC(["{icon:tabler:file-text}<b>Your text</b><br/>pasted<br/>or uploaded"]) --> SPLIT["{icon:tabler:scissors}<b>Clean + split</b><br/>analysis.py<br/>into segments"]
+    SPLIT --> Q{"Enough<br/>text?"}
+    Q -->|yes| LDA["{icon:tabler:chart-dots-3}<b>Find topics</b><br/>LDA<br/>scikit-learn"]
+    Q -->|no| KEY["{icon:tabler:list-numbers}<b>Key terms</b><br/>most frequent<br/>words"]
+    SRC --> IND["{icon:tabler:tags}<b>Match industries</b><br/>30 keyword lists<br/>Tags.py"]
+    LDA --> PAGE["{icon:logos:streamlit}<b>Results page</b><br/>Tagify.py"]
+    KEY --> PAGE
+    IND --> PAGE
+    PAGE --> OUT[("{icon:tabler:download}<b>JSON + CSV</b>")]
+
+%%include classes.mmd
+    class SRC input
+    class SPLIT,LDA,KEY,IND process
+    class Q decision
+    class PAGE ui
+    class OUT storage
